@@ -1,4 +1,4 @@
-from typing import List, Dict, Optional, BinaryIO
+from typing import List, Dict, Optional, BinaryIO, Union
 import oss2
 from utils.aliyun_client import aliyun_client
 

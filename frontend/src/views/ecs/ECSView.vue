@@ -330,7 +330,7 @@ import axios from 'axios'
 import '../../styles/common.css'
 import { globalSearch } from '../../store'
 
-const API_BASE = 'http://localhost:8000/api'
+const API_BASE = 'http://<INTERNAL_HOST>:8001/api'
 const searchText = ref('')
 const statusFilter = ref('')
 const selectAll = ref(false)

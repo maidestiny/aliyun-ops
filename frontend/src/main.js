@@ -7,7 +7,7 @@ import router from './router'
 import axios from 'axios'
 
 // 配置Axios
-axios.defaults.baseURL = 'http://localhost:8000'
+axios.defaults.baseURL = 'http://<INTERNAL_HOST>:8001'
 axios.interceptors.request.use(
   config => {
     const token = localStorage.getItem('token')

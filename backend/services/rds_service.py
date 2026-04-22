@@ -247,25 +247,36 @@ class RDSService:
                             else:
                                 logger.info(f"使用 API 直接返回的存储使用率: {storage_usage}")
                             
+                            # 安全获取只读实例ID列表
+                            ro_ids = getattr(item, 'read_only_dbinstance_ids', None)
+                            ro_id_str = None
+                            if ro_ids:
+                                if hasattr(ro_ids, 'read_only_dbinstance_id'):
+                                    ro_id_str = ro_ids.read_only_dbinstance_id
+                                elif isinstance(ro_ids, list):
+                                    ro_id_str = ','.join(ro_ids)
+                                else:
+                                    ro_id_str = str(ro_ids)
+                            
                             instances.append({
                                 'DBInstanceId': item.dbinstance_id,
-                                'DBInstanceDescription': item.dbinstance_description,
+                                'DBInstanceDescription': getattr(item, 'dbinstance_description', None),
                                 'Engine': getattr(item, 'engine', None),
                                 'EngineVersion': getattr(item, 'engine_version', None),
-                                'DBInstanceClass': item.dbinstance_class,
-                                'DBInstanceStatus': item.dbinstance_status,
+                                'DBInstanceClass': getattr(item, 'dbinstance_class', None),
+                                'DBInstanceStatus': getattr(item, 'dbinstance_status', None),
                                 'RegionId': getattr(item, 'region_id', None),
                                 'ZoneId': getattr(item, 'zone_id', None),
-                                'DBInstanceNetType': item.dbinstance_net_type,
-                                'ConnectionString': instance_detail.get('ConnectionString') or item.connection_string,
+                                'DBInstanceNetType': getattr(item, 'dbinstance_net_type', None),
+                                'ConnectionString': instance_detail.get('ConnectionString') or getattr(item, 'connection_string', None),
                                 'Port': getattr(item, 'port', None),
-                                'DBInstanceMemory': item.dbinstance_memory,
+                                'DBInstanceMemory': getattr(item, 'dbinstance_memory', None),
                                 'DBInstanceStorage': getattr(item, 'dbinstance_storage', None),
-                                'CreationTime': item.create_time,
+                                'CreationTime': getattr(item, 'create_time', None),
                                 'ExpireTime': getattr(item, 'expire_time', None),
                                 'ChargeType': getattr(item, 'charge_type', None),
-                                'PayType': item.pay_type,
-                                'ReadOnlyDBInstanceId': getattr(item, 'read_only_dbinstance_ids', None) if not hasattr(getattr(item, 'read_only_dbinstance_ids', None), 'read_only_dbinstance_id') else getattr(item, 'read_only_dbinstance_ids', None).read_only_dbinstance_id,
+                                'PayType': getattr(item, 'pay_type', None),
+                                'ReadOnlyDBInstanceId': ro_id_str,
                                 'MasterInstanceId': getattr(item, 'master_instance_id', None),
                                 'GuardDBInstanceId': instance_detail.get('GuardDBInstanceId'),
                                 'DBInstanceType': instance_detail.get('DBInstanceType'),

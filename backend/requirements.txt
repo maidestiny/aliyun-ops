@@ -1,0 +1,15 @@
+fastapi==0.104.1
+uvicorn==0.24.0
+sqlalchemy==2.0.23
+pymysql==1.1.0
+python-dotenv==1.0.0
+python-jose[cryptography]==3.3.0
+bcrypt==4.1.2
+alibabacloud_tea_openapi==0.3.8
+alibabacloud_ecs20140526==4.1.0
+alibabacloud_rds20140815==3.1.0
+alibabacloud_cms20190101==2.0.0
+alibabacloud_sts20150401==1.1.0
+oss2==2.18.4
+Pillow==10.1.0
+python-multipart==0.0.6
