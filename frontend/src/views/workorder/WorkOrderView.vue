@@ -68,8 +68,10 @@
       </div>
       <div class="right-actions">
         <div class="search-box">
-          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" /></svg>
           <input v-model="keyword" class="search-input" placeholder="搜索工单..." @keyup.enter="page = 1; loadOrders()" />
+          <button class="search-btn" @click="page = 1; loadOrders()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" /></svg>
+          </button>
         </div>
       </div>
     </div>
@@ -100,7 +102,7 @@
             <td>{{ order.assignee_name || '-' }}</td>
             <td>{{ formatTime(order.created_at) }}</td>
             <td>
-              <div class="action-group">
+              <div class="action-buttons">
                 <button v-if="order.status === 'pending'" class="icon-btn success" @click="claimOrder(order)" title="认领">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="8.5" cy="7" r="4" /><line x1="20" y1="8" x2="20" y2="14" /><line x1="23" y1="11" x2="17" y2="11" /></svg>
                 </button>
@@ -253,6 +255,7 @@
 </template>
 
 <script setup>
+import '../../styles/common.css'
 import { ref, computed, onMounted } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 
@@ -491,20 +494,16 @@ onMounted(() => {
 </script>
 
 <style scoped>
-.stats-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 20px;
-}
-
+/* Workorder-specific stat icon colors */
 .stat-icon.total { background: linear-gradient(135deg, rgba(64, 158, 255, 0.2) 0%, rgba(64, 158, 255, 0.1) 100%); color: #409eff; }
 .stat-icon.pending { background: linear-gradient(135deg, rgba(230, 162, 60, 0.2) 0%, rgba(230, 162, 60, 0.1) 100%); color: #e6a23c; }
 .stat-icon.processing { background: linear-gradient(135deg, rgba(64, 158, 255, 0.2) 0%, rgba(64, 158, 255, 0.1) 100%); color: #409eff; }
-.stat-icon.closed { background: linear-gradient(135deg, rgba(192, 196, 204, 0.2) 0%, rgba(192, 196, 204, 0.1) 100%); color: #909399; }
+.stat-icon.closed { background: linear-gradient(135deg, rgba(103, 194, 58, 0.2) 0%, rgba(103, 194, 58, 0.1) 100%); color: #67c23a; }
 
+/* Tab bar - underline style */
 .tab-bar {
   display: flex;
-  gap: 8px;
+  gap: 0;
   padding: 0 0 16px 0;
   border-bottom: 1px solid #e4e7ed;
   overflow-x: auto;
@@ -512,62 +511,60 @@ onMounted(() => {
 
 .tab-item {
   padding: 10px 20px;
-  background: #f5f7fa;
-  border: 1px solid #dcdfe6;
-  border-radius: 10px;
   color: #606266;
   font-size: 14px;
   font-weight: 500;
   cursor: pointer;
   transition: all 0.2s ease;
   white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
 }
 
 .tab-item:hover {
-  background: rgba(64, 158, 255, 0.1);
-  border-color: #409eff;
   color: #409eff;
 }
 
 .tab-item.active {
-  background: linear-gradient(135deg, rgba(64, 158, 255, 0.2) 0%, rgba(64, 158, 255, 0.1) 100%);
-  border-color: #409eff;
   color: #409eff;
+  border-bottom-color: #409eff;
 }
 
-.action-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
-.left-actions { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
-.right-actions { display: flex; gap: 12px; align-items: center; }
-
+/* Tags */
 .tag { padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 500; }
 .tag-category.fault { background: rgba(245, 108, 108, 0.1); color: #f56c6c; }
 .tag-category.change { background: rgba(64, 158, 255, 0.1); color: #409eff; }
 .tag-category.consult { background: rgba(103, 194, 58, 0.1); color: #67c23a; }
 .tag-category.other { background: rgba(192, 196, 204, 0.1); color: #909399; }
 
+/* Priority */
 .priority-urgent { color: #f56c6c; font-weight: 600; }
 .priority-high { color: #e6a23c; font-weight: 600; }
 .priority-medium { color: #409eff; }
 .priority-low { color: #909399; }
 
+/* Workorder status badges */
 .wo-pending { background: rgba(230, 162, 60, 0.15); color: #e6a23c; }
 .wo-processing { background: rgba(64, 158, 255, 0.15); color: #409eff; }
 .wo-closed { background: rgba(192, 196, 204, 0.15); color: #909399; }
 
+/* Table cells */
 .id-col .order-id { font-family: 'Monaco', 'Menlo', monospace; font-size: 13px; color: #409eff; cursor: pointer; }
 .order-title { cursor: pointer; }
 .order-title:hover { color: #409eff; }
 
-.action-group { display: flex; gap: 4px; }
+/* Pagination & misc */
 .pagination-right { display: flex; align-items: center; gap: 12px; }
 .page-info { font-size: 14px; color: #606266; }
 .empty-state { text-align: center; padding: 40px; color: #c0c4cc; }
 
+/* Detail dialog */
 .detail-section { margin-bottom: 16px; }
 .detail-row { display: flex; padding: 10px 0; border-bottom: 1px solid #ebeef5; }
 .detail-label { width: 90px; font-size: 14px; color: #909399; flex-shrink: 0; }
 .detail-value { flex: 1; font-size: 14px; color: #303133; }
 
+/* Comments */
 .comments-section { margin-top: 20px; }
 .comments-title { font-size: 16px; font-weight: 600; color: #303133; margin-bottom: 12px; }
 .comment-item { padding: 12px 0; border-bottom: 1px solid #ebeef5; }
