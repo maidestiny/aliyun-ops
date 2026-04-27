@@ -1,7 +1,7 @@
 import logging
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from routers import auth, ecs, rds, oss, monitor, captcha
+from routers import auth, ecs, rds, oss, monitor, captcha, workorder
 from models.database import engine, Base
 
 logging.basicConfig(
@@ -39,6 +39,7 @@ app.include_router(rds.router, prefix="/api/rds", tags=["RDS"])
 app.include_router(oss.router, prefix="/api/oss", tags=["OSS"])
 app.include_router(monitor.router, prefix="/api/monitor", tags=["监控"])
 app.include_router(captcha.router, prefix="/api/captcha", tags=["验证码"])
+app.include_router(workorder.router, prefix="/api/workorders", tags=["运维工单"])
 
 @app.get("/")
 def read_root():
