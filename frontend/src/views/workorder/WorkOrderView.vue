@@ -48,7 +48,7 @@
     <div class="action-bar">
       <div class="left-actions">
         <button class="action-btn primary create-btn" @click="showCreateDialog = true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="16" height="16"><line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" /></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" /></svg>
           创建工单
         </button>
         <el-select v-model="filterCategory" placeholder="分类" clearable @change="page = 1; loadOrders()">
@@ -560,22 +560,20 @@ onMounted(() => {
 
 /* Create button - compact style */
 .create-btn {
-  padding: 0 16px !important;
+  padding: 6px 14px !important;
   font-size: 13px !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  gap: 6px !important;
-  height: 36px !important;
-  white-space: nowrap !important;
-  min-width: auto !important;
-  width: auto !important;
+  height: 32px !important;
+  line-height: 1 !important;
+  gap: 4px !important;
   flex-shrink: 0 !important;
+  white-space: nowrap !important;
+  overflow: visible !important;
+  min-width: max-content !important;
 }
 
 .create-btn svg {
-  width: 16px !important;
-  height: 16px !important;
+  width: 14px !important;
+  height: 14px !important;
   flex-shrink: 0 !important;
 }
 
