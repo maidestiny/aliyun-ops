@@ -331,8 +331,8 @@ onMounted(() => {
 
 .sidebar {
   width: 260px;
-  background: linear-gradient(180deg, #ffffff 0%, #f5f7fa 100%);
-  border-right: 1px solid #e4e7ed;
+  background: linear-gradient(180deg, #0f1629 0%, #1a2332 100%);
+  border-right: 1px solid rgba(255, 255, 255, 0.05);
   display: flex;
   flex-direction: column;
   transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -345,22 +345,20 @@ onMounted(() => {
 }
 
 .logo-section {
-  height: 70px;
   display: flex;
   align-items: center;
-  padding: 0 20px;
-  border-bottom: 1px solid #e4e7ed;
-  background: #ffffff;
+  gap: 12px;
+  padding: 24px 20px;
+  margin-bottom: 8px;
 }
 
 .logo-icon {
-  width: 40px;
-  height: 40px;
+  width: 36px;
+  height: 36px;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #409eff;
-  flex-shrink: 0;
+  color: #ffffff;
 }
 
 .logo-icon svg {
@@ -371,10 +369,8 @@ onMounted(() => {
 .logo-text {
   font-size: 16px;
   font-weight: 600;
-  color: #303133;
-  margin-left: 12px;
+  color: #ffffff;
   white-space: nowrap;
-  overflow: hidden;
 }
 
 .nav-menu {
@@ -386,50 +382,36 @@ onMounted(() => {
 .nav-item {
   display: flex;
   align-items: center;
-  padding: 14px 16px;
-  margin-bottom: 4px;
+  gap: 12px;
+  padding: 12px 16px;
+  margin: 4px 8px;
   border-radius: 12px;
+  color: #94a3b8;
+  font-size: 14px;
+  font-weight: 500;
   cursor: pointer;
   transition: all 0.2s ease;
-  color: #909399;
-  position: relative;
 }
 
 .nav-item:hover {
-  background: rgba(64, 158, 255, 0.1);
-  color: #409eff;
+  background: rgba(255, 255, 255, 0.05);
+  color: #e2e8f0;
 }
 
 .nav-item.active {
-  background: linear-gradient(135deg, rgba(64, 158, 255, 0.2) 0%, rgba(64, 158, 255, 0.1) 100%);
-  color: #409eff;
-  font-weight: 500;
+  background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+  color: #ffffff;
 }
 
-.nav-item.active::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 3px;
-  height: 24px;
-  background: #409eff;
-  border-radius: 0 4px 4px 0;
+.nav-item.active .nav-icon {
+  color: #ffffff;
 }
 
 .nav-icon {
-  width: 24px;
-  height: 24px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.nav-icon svg {
   width: 20px;
   height: 20px;
+  color: #94a3b8;
+  flex-shrink: 0;
 }
 
 .nav-text {
@@ -452,27 +434,23 @@ onMounted(() => {
 }
 
 .submenu {
-  margin-top: 4px;
-  padding-left: 12px;
+  padding: 4px 0 4px 16px;
 }
 
-.submenu .nav-item {
+.sub-item {
+  margin: 2px 8px;
   padding: 10px 16px;
-  font-size: 13px;
+  border-radius: 10px;
 }
 
-.submenu .nav-icon {
-  width: 20px;
-  height: 20px;
+.sub-item .nav-icon {
+  width: 6px;
+  height: 6px;
 }
 
-.submenu .nav-icon svg {
-  width: 8px;
-  height: 8px;
-}
-
-.submenu .nav-text {
-  margin-left: 10px;
+.sub-item.active {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
 }
 
 .submenu-enter-active,
@@ -489,23 +467,30 @@ onMounted(() => {
 }
 
 .collapse-btn {
-  height: 50px;
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 32px;
+  height: 32px;
   display: flex;
   align-items: center;
   justify-content: center;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  color: #94a3b8;
   cursor: pointer;
-  border-top: 1px solid #e4e7ed;
   transition: all 0.2s ease;
 }
 
 .collapse-btn:hover {
-  background: rgba(64, 158, 255, 0.1);
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
 }
 
 .collapse-btn svg {
   width: 20px;
   height: 20px;
-  color: #909399;
   transition: transform 0.3s ease;
 }
 
