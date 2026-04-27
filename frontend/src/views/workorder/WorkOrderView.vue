@@ -137,6 +137,118 @@
         </button>
       </div>
     </div>
+
+    <!-- 创建工单弹窗 -->
+    <el-dialog v-model="showCreateDialog" title="创建工单" width="550px">
+      <el-form :model="createForm" label-position="top">
+        <el-form-item label="标题" required>
+          <el-input v-model="createForm.title" placeholder="请输入工单标题" />
+        </el-form-item>
+        <el-form-item label="分类" required>
+          <el-select v-model="createForm.category" placeholder="请选择分类" style="width: 100%">
+            <el-option label="故障" value="fault" />
+            <el-option label="变更" value="change" />
+            <el-option label="咨询" value="consult" />
+            <el-option label="其他" value="other" />
+          </el-select>
+        </el-form-item>
+        <el-form-item label="优先级" required>
+          <el-select v-model="createForm.priority" placeholder="请选择优先级" style="width: 100%">
+            <el-option label="紧急" value="urgent" />
+            <el-option label="高" value="high" />
+            <el-option label="中" value="medium" />
+            <el-option label="低" value="low" />
+          </el-select>
+        </el-form-item>
+        <el-form-item label="描述" required>
+          <el-input v-model="createForm.description" type="textarea" :rows="4" placeholder="请详细描述问题或需求" />
+        </el-form-item>
+        <el-form-item label="关联资源（可选）">
+          <div style="display: flex; gap: 12px">
+            <el-select v-model="createForm.resourceType" placeholder="资源类型" style="width: 120px">
+              <el-option label="ECS" value="ecs" />
+              <el-option label="RDS" value="rds" />
+              <el-option label="OSS" value="oss" />
+            </el-select>
+            <el-input v-model="createForm.resourceId" placeholder="资源ID（如 i-bp1xxx）" />
+          </div>
+        </el-form-item>
+      </el-form>
+      <template #footer>
+        <el-button @click="showCreateDialog = false">取消</el-button>
+        <el-button type="primary" @click="createOrder">创建</el-button>
+      </template>
+    </el-dialog>
+
+    <!-- 工单详情弹窗 -->
+    <el-dialog v-model="showDetailDialog" :title="detailOrder ? '工单详情 WO-' + String(detailOrder.id).padStart(3, '0') : ''" width="700px">
+      <div v-if="detailOrder" class="detail-content">
+        <div class="detail-section">
+          <div class="detail-row">
+            <span class="detail-label">标题</span>
+            <span class="detail-value">{{ detailOrder.title }}</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">分类</span>
+            <span class="detail-value">{{ getCategoryLabel(detailOrder.category) }}</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">优先级</span>
+            <span class="detail-value" :class="'priority-' + detailOrder.priority">{{ getPriorityLabel(detailOrder.priority) }}</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">状态</span>
+            <span class="detail-value"><span :class="'status-badge wo-' + detailOrder.status">{{ getStatusLabel(detailOrder.status) }}</span></span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">提单人</span>
+            <span class="detail-value">{{ detailOrder.creator_name }}</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">负责人</span>
+            <span class="detail-value">{{ detailOrder.assignee_name || '未分派' }}</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">关联资源</span>
+            <span class="detail-value">{{ detailOrder.resource_type ? detailOrder.resource_type.toUpperCase() + ': ' + detailOrder.resource_id : '无' }}</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">创建时间</span>
+            <span class="detail-value">{{ detailOrder.created_at }}</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">描述</span>
+            <span class="detail-value" style="white-space: pre-wrap">{{ detailOrder.description }}</span>
+          </div>
+        </div>
+        <div class="comments-section">
+          <h4 class="comments-title">处理日志</h4>
+          <div v-for="c in detailComments" :key="c.id" class="comment-item">
+            <div class="comment-header">
+              <span class="comment-user">{{ c.user_name }}</span>
+              <span class="comment-time">{{ c.created_at }}</span>
+            </div>
+            <div class="comment-body">{{ c.content }}</div>
+          </div>
+          <div class="comment-input">
+            <el-input v-model="newComment" type="textarea" :rows="3" placeholder="添加处理日志..." />
+            <el-button type="primary" style="margin-top: 8px" @click="addComment">提交</el-button>
+          </div>
+        </div>
+      </div>
+    </el-dialog>
+
+    <!-- 分派弹窗 -->
+    <el-dialog v-model="showAssignDialogFlag" title="分派工单" width="400px">
+      <el-select v-model="assignUserId" placeholder="选择处理人" style="width: 100%">
+        <el-option label="admin" :value="1" />
+        <el-option label="user" :value="2" />
+      </el-select>
+      <template #footer>
+        <el-button @click="showAssignDialogFlag = false">取消</el-button>
+        <el-button type="primary" @click="assignOrder">分派</el-button>
+      </template>
+    </el-dialog>
   </div>
 </template>
 
@@ -163,6 +275,11 @@ const filterPriority = ref('')
 const keyword = ref('')
 const showCreateDialog = ref(false)
 const showAssignDialogFlag = ref(false)
+const createForm = ref({ title: '', description: '', category: 'other', priority: 'medium', resourceType: '', resourceId: '' })
+const showDetailDialog = ref(false)
+const detailOrder = ref(null)
+const detailComments = ref([])
+const newComment = ref('')
 const assignUserId = ref(null)
 const assignOrderId = ref(null)
 
@@ -297,15 +414,74 @@ async function reopenOrder(order) {
   }
 }
 
-function showDetail(order) {
-  ElMessage.info('工单详情功能将在下一步添加')
+async function createOrder() {
+  if (!createForm.value.title || !createForm.value.description) {
+    ElMessage.warning('请填写标题和描述')
+    return
+  }
+  const body = {
+    title: createForm.value.title,
+    description: createForm.value.description,
+    category: createForm.value.category,
+    priority: createForm.value.priority,
+  }
+  if (createForm.value.resourceType) body.resource_type = createForm.value.resourceType
+  if (createForm.value.resourceId) body.resource_id = createForm.value.resourceId
+
+  const res = await apiPost('/api/workorders/create', body)
+  if (res.code === 200) {
+    ElMessage.success('工单创建成功')
+    showCreateDialog.value = false
+    createForm.value = { title: '', description: '', category: 'other', priority: 'medium', resourceType: '', resourceId: '' }
+    refresh()
+  } else {
+    ElMessage.error(res.message)
+  }
+}
+
+async function showDetail(order) {
+  const res = await apiGet(`/api/workorders/${order.id}`)
+  if (res.code === 200) {
+    detailOrder.value = res.data
+    detailComments.value = res.data.comments || []
+    showDetailDialog.value = true
+  } else {
+    ElMessage.error(res.message || '获取工单详情失败')
+  }
+}
+
+async function addComment() {
+  if (!newComment.value.trim()) return
+  const res = await apiPost(`/api/workorders/${detailOrder.value.id}/comments`, { content: newComment.value })
+  if (res.code === 200) {
+    ElMessage.success('评论成功')
+    newComment.value = ''
+    detailComments.value.push(res.data)
+    refresh()
+  } else {
+    ElMessage.error(res.message)
+  }
 }
 
 function showAssignDialog(order) {
   assignOrderId.value = order.id
   assignUserId.value = null
   showAssignDialogFlag.value = true
-  ElMessage.info('分派功能将在下一步添加')
+}
+
+async function assignOrder() {
+  if (!assignUserId.value) {
+    ElMessage.warning('请选择处理人')
+    return
+  }
+  const res = await apiPost(`/api/workorders/${assignOrderId.value}/assign`, { assignee_id: assignUserId.value })
+  if (res.code === 200) {
+    ElMessage.success('分派成功')
+    showAssignDialogFlag.value = false
+    refresh()
+  } else {
+    ElMessage.error(res.message)
+  }
 }
 
 onMounted(() => {
@@ -386,4 +562,18 @@ onMounted(() => {
 .pagination-right { display: flex; align-items: center; gap: 12px; }
 .page-info { font-size: 14px; color: #606266; }
 .empty-state { text-align: center; padding: 40px; color: #c0c4cc; }
+
+.detail-section { margin-bottom: 16px; }
+.detail-row { display: flex; padding: 10px 0; border-bottom: 1px solid #ebeef5; }
+.detail-label { width: 90px; font-size: 14px; color: #909399; flex-shrink: 0; }
+.detail-value { flex: 1; font-size: 14px; color: #303133; }
+
+.comments-section { margin-top: 20px; }
+.comments-title { font-size: 16px; font-weight: 600; color: #303133; margin-bottom: 12px; }
+.comment-item { padding: 12px 0; border-bottom: 1px solid #ebeef5; }
+.comment-header { display: flex; justify-content: space-between; margin-bottom: 6px; }
+.comment-user { font-weight: 600; color: #409eff; font-size: 13px; }
+.comment-time { color: #c0c4cc; font-size: 12px; }
+.comment-body { font-size: 14px; color: #606266; white-space: pre-wrap; }
+.comment-input { margin-top: 16px; }
 </style>
