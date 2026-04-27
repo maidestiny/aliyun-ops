@@ -560,17 +560,23 @@ onMounted(() => {
 
 /* Create button - compact style */
 .create-btn {
-  padding: 8px 16px !important;
+  padding: 0 16px !important;
   font-size: 13px !important;
   display: inline-flex !important;
   align-items: center !important;
+  justify-content: center !important;
   gap: 6px !important;
   height: 36px !important;
+  white-space: nowrap !important;
+  min-width: auto !important;
+  width: auto !important;
+  flex-shrink: 0 !important;
 }
 
 .create-btn svg {
   width: 16px !important;
   height: 16px !important;
+  flex-shrink: 0 !important;
 }
 
 /* Detail dialog */
