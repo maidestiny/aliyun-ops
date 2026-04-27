@@ -215,6 +215,18 @@ const allMenuItems = [
     roles: ['admin']
   },
   { 
+    path: '/workorders', 
+    name: '运维工单', 
+    icon: h('svg', { viewBox: '0 0 24 24', fill: 'none', xmlns: 'http://www.w3.org/2000/svg' }, [
+      h('path', { d: 'M14 2H6C4.89543 2 4 2.89543 4 4V20C4 21.1046 4.89543 22 6 22H18C19.1046 22 20 21.1046 20 20V8L14 2Z', stroke: 'currentColor', 'stroke-width': '2', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }),
+      h('path', { d: 'M14 2V8H20', stroke: 'currentColor', 'stroke-width': '2', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }),
+      h('path', { d: 'M16 13H8', stroke: 'currentColor', 'stroke-width': '2', 'stroke-linecap': 'round' }),
+      h('path', { d: 'M16 17H8', stroke: 'currentColor', 'stroke-width': '2', 'stroke-linecap': 'round' }),
+      h('path', { d: 'M10 9H8', stroke: 'currentColor', 'stroke-width': '2', 'stroke-linecap': 'round' })
+    ]),
+    roles: ['admin', 'user']
+  },
+  { 
     path: '/monitor', 
     name: '云监控', 
     icon: h('svg', { viewBox: '0 0 24 24', fill: 'none', xmlns: 'http://www.w3.org/2000/svg' }, [
@@ -312,15 +324,15 @@ onMounted(() => {
 .app-container {
   display: flex;
   height: 100vh;
-  background: #0f172a;
-  color: #e2e8f0;
+  background: #f5f7fa;
+  color: #606266;
   overflow: hidden;
 }
 
 .sidebar {
   width: 260px;
-  background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
-  border-right: 1px solid rgba(148, 163, 184, 0.1);
+  background: linear-gradient(180deg, #ffffff 0%, #f5f7fa 100%);
+  border-right: 1px solid #e4e7ed;
   display: flex;
   flex-direction: column;
   transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -337,8 +349,8 @@ onMounted(() => {
   display: flex;
   align-items: center;
   padding: 0 20px;
-  border-bottom: 1px solid rgba(148, 163, 184, 0.1);
-  background: rgba(30, 41, 59, 0.5);
+  border-bottom: 1px solid #e4e7ed;
+  background: #ffffff;
 }
 
 .logo-icon {
@@ -347,7 +359,7 @@ onMounted(() => {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #3b82f6;
+  color: #409eff;
   flex-shrink: 0;
 }
 
@@ -359,7 +371,7 @@ onMounted(() => {
 .logo-text {
   font-size: 16px;
   font-weight: 600;
-  color: #f1f5f9;
+  color: #303133;
   margin-left: 12px;
   white-space: nowrap;
   overflow: hidden;
@@ -379,18 +391,18 @@ onMounted(() => {
   border-radius: 12px;
   cursor: pointer;
   transition: all 0.2s ease;
-  color: #94a3b8;
+  color: #909399;
   position: relative;
 }
 
 .nav-item:hover {
-  background: rgba(59, 130, 246, 0.1);
-  color: #3b82f6;
+  background: rgba(64, 158, 255, 0.1);
+  color: #409eff;
 }
 
 .nav-item.active {
-  background: linear-gradient(135deg, rgba(59, 130, 246, 0.2) 0%, rgba(59, 130, 246, 0.1) 100%);
-  color: #3b82f6;
+  background: linear-gradient(135deg, rgba(64, 158, 255, 0.2) 0%, rgba(64, 158, 255, 0.1) 100%);
+  color: #409eff;
   font-weight: 500;
 }
 
@@ -402,7 +414,7 @@ onMounted(() => {
   transform: translateY(-50%);
   width: 3px;
   height: 24px;
-  background: #3b82f6;
+  background: #409eff;
   border-radius: 0 4px 4px 0;
 }
 
@@ -431,7 +443,7 @@ onMounted(() => {
   margin-left: auto;
   width: 16px;
   height: 16px;
-  color: #64748b;
+  color: #c0c4cc;
   transition: transform 0.3s ease;
 }
 
@@ -482,18 +494,18 @@ onMounted(() => {
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  border-top: 1px solid rgba(148, 163, 184, 0.1);
+  border-top: 1px solid #e4e7ed;
   transition: all 0.2s ease;
 }
 
 .collapse-btn:hover {
-  background: rgba(59, 130, 246, 0.1);
+  background: rgba(64, 158, 255, 0.1);
 }
 
 .collapse-btn svg {
   width: 20px;
   height: 20px;
-  color: #94a3b8;
+  color: #909399;
   transition: transform 0.3s ease;
 }
 
@@ -506,19 +518,18 @@ onMounted(() => {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  background: #0f172a;
+  background: #f5f7fa;
   min-width: 0;
 }
 
 .top-header {
   height: 70px;
-  background: rgba(30, 41, 59, 0.5);
-  border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+  background: #ffffff;
+  border-bottom: 1px solid #e4e7ed;
   display: flex;
   justify-content: space-between;
   align-items: center;
   padding: 0 30px;
-  backdrop-filter: blur(10px);
 }
 
 .header-left {
@@ -529,7 +540,7 @@ onMounted(() => {
 .page-title {
   font-size: 20px;
   font-weight: 600;
-  color: #f1f5f9;
+  color: #303133;
   margin: 0;
 }
 
@@ -551,29 +562,29 @@ onMounted(() => {
   transform: translateY(-50%);
   width: 18px;
   height: 18px;
-  color: #64748b;
+  color: #c0c4cc;
 }
 
 .search-input {
   width: 100%;
   height: 40px;
-  background: rgba(15, 23, 42, 0.6);
-  border: 1px solid rgba(148, 163, 184, 0.2);
+  background: #f5f7fa;
+  border: 1px solid #dcdfe6;
   border-radius: 10px;
   padding: 0 16px 0 40px;
-  color: #e2e8f0;
+  color: #303133;
   font-size: 14px;
   transition: all 0.2s ease;
 }
 
 .search-input::placeholder {
-  color: #64748b;
+  color: #c0c4cc;
 }
 
 .search-input:focus {
   outline: none;
-  border-color: #3b82f6;
-  background: rgba(15, 23, 42, 0.8);
+  border-color: #409eff;
+  background: #ffffff;
 }
 
 .notification-btn {
@@ -583,22 +594,22 @@ onMounted(() => {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(15, 23, 42, 0.6);
-  border: 1px solid rgba(148, 163, 184, 0.2);
+  background: #f5f7fa;
+  border: 1px solid #dcdfe6;
   border-radius: 10px;
   cursor: pointer;
   transition: all 0.2s ease;
 }
 
 .notification-btn:hover {
-  background: rgba(59, 130, 246, 0.1);
-  border-color: #3b82f6;
+  background: rgba(64, 158, 255, 0.1);
+  border-color: #409eff;
 }
 
 .notification-btn svg {
   width: 20px;
   height: 20px;
-  color: #94a3b8;
+  color: #909399;
 }
 
 .notification-badge {
@@ -607,7 +618,7 @@ onMounted(() => {
   right: -4px;
   width: 18px;
   height: 18px;
-  background: #ef4444;
+  background: #f56c6c;
   border-radius: 50%;
   font-size: 11px;
   color: white;
@@ -622,22 +633,22 @@ onMounted(() => {
   align-items: center;
   gap: 10px;
   padding: 8px 16px;
-  background: rgba(15, 23, 42, 0.6);
-  border: 1px solid rgba(148, 163, 184, 0.2);
+  background: #f5f7fa;
+  border: 1px solid #dcdfe6;
   border-radius: 12px;
   cursor: pointer;
   transition: all 0.2s ease;
 }
 
 .user-info:hover {
-  background: rgba(59, 130, 246, 0.1);
-  border-color: #3b82f6;
+  background: rgba(64, 158, 255, 0.1);
+  border-color: #409eff;
 }
 
 .user-avatar {
   width: 32px;
   height: 32px;
-  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  background: linear-gradient(135deg, #409eff 0%, #337ecc 100%);
   border-radius: 8px;
   display: flex;
   align-items: center;
@@ -648,7 +659,7 @@ onMounted(() => {
 }
 
 .user-name {
-  color: #e2e8f0;
+  color: #303133;
   font-size: 14px;
   font-weight: 500;
 }
@@ -661,19 +672,19 @@ onMounted(() => {
 }
 
 .user-role.admin {
-  background: rgba(59, 130, 246, 0.2);
-  color: #60a5fa;
+  background: rgba(64, 158, 255, 0.2);
+  color: #409eff;
 }
 
 .user-role.user {
-  background: rgba(16, 185, 129, 0.2);
-  color: #34d399;
+  background: rgba(103, 194, 58, 0.2);
+  color: #67c23a;
 }
 
 .dropdown-arrow {
   width: 16px;
   height: 16px;
-  color: #64748b;
+  color: #c0c4cc;
 }
 
 .main-content {
@@ -681,7 +692,7 @@ onMounted(() => {
   padding: 24px;
   overflow-x: auto;
   overflow-y: auto;
-  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  background: #f5f7fa;
   min-width: 0;
 }
 
@@ -714,15 +725,15 @@ onMounted(() => {
 }
 
 :deep(.el-dropdown-menu) {
-  background: #1e293b !important;
-  border: 1px solid rgba(148, 163, 184, 0.2) !important;
+  background: #ffffff !important;
+  border: 1px solid #e4e7ed !important;
   border-radius: 12px !important;
   padding: 8px !important;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3) !important;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15) !important;
 }
 
 :deep(.el-dropdown-menu__item) {
-  color: #e2e8f0 !important;
+  color: #606266 !important;
   padding: 10px 16px !important;
   border-radius: 8px !important;
   display: flex;
@@ -734,7 +745,7 @@ onMounted(() => {
 :deep(.el-dropdown-menu__item svg) {
   width: 16px;
   height: 16px;
-  color: #94a3b8;
+  color: #909399;
 }
 
 :deep(.el-dropdown-menu__item:hover) {

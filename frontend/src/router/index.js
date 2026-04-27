@@ -50,6 +50,12 @@ const router = createRouter({
       meta: { requiresAuth: true, roles: ['admin'] }
     },
     {
+      path: '/workorders',
+      name: 'workorders',
+      component: () => import('../views/workorder/WorkOrderView.vue'),
+      meta: { requiresAuth: true, roles: ['admin', 'user'] }
+    },
+    {
       path: '/monitor',
       name: 'monitor',
       redirect: '/monitor/overview',
