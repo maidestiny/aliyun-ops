@@ -47,8 +47,8 @@
 
     <div class="action-bar">
       <div class="left-actions">
-        <button class="action-btn primary" @click="showCreateDialog = true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" /></svg>
+        <button class="action-btn primary create-btn" @click="showCreateDialog = true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="16" height="16"><line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" /></svg>
           创建工单
         </button>
         <el-select v-model="filterCategory" placeholder="分类" clearable @change="page = 1; loadOrders()">
@@ -557,6 +557,21 @@ onMounted(() => {
 .pagination-right { display: flex; align-items: center; gap: 12px; }
 .page-info { font-size: 14px; color: #606266; }
 .empty-state { text-align: center; padding: 40px; color: #c0c4cc; }
+
+/* Create button - compact style */
+.create-btn {
+  padding: 8px 16px !important;
+  font-size: 13px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  height: 36px !important;
+}
+
+.create-btn svg {
+  width: 16px !important;
+  height: 16px !important;
+}
 
 /* Detail dialog */
 .detail-section { margin-bottom: 16px; }
