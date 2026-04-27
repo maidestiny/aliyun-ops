@@ -495,10 +495,10 @@ onMounted(() => {
 
 <style scoped>
 /* Workorder-specific stat icon colors */
-.stat-icon.total { background: linear-gradient(135deg, rgba(64, 158, 255, 0.2) 0%, rgba(64, 158, 255, 0.1) 100%); color: #409eff; }
-.stat-icon.pending { background: linear-gradient(135deg, rgba(230, 162, 60, 0.2) 0%, rgba(230, 162, 60, 0.1) 100%); color: #e6a23c; }
-.stat-icon.processing { background: linear-gradient(135deg, rgba(64, 158, 255, 0.2) 0%, rgba(64, 158, 255, 0.1) 100%); color: #409eff; }
-.stat-icon.closed { background: linear-gradient(135deg, rgba(103, 194, 58, 0.2) 0%, rgba(103, 194, 58, 0.1) 100%); color: #67c23a; }
+.stat-icon.total { background: linear-gradient(135deg, rgba(59, 130, 246, 0.15) 0%, rgba(59, 130, 246, 0.08) 100%); color: var(--chart-blue); }
+.stat-icon.pending { background: linear-gradient(135deg, rgba(249, 115, 22, 0.15) 0%, rgba(249, 115, 22, 0.08) 100%); color: var(--chart-orange); }
+.stat-icon.processing { background: linear-gradient(135deg, rgba(59, 130, 246, 0.15) 0%, rgba(59, 130, 246, 0.08) 100%); color: var(--chart-blue); }
+.stat-icon.closed { background: linear-gradient(135deg, rgba(16, 185, 129, 0.15) 0%, rgba(16, 185, 129, 0.08) 100%); color: var(--chart-teal); }
 
 /* Tab bar - underline style */
 .tab-bar {
