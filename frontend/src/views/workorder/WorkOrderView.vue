@@ -259,7 +259,7 @@ import '../../styles/common.css'
 import { ref, computed, onMounted } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 
-const API_BASE = 'http://<INTERNAL_HOST>:8001'
+const API_BASE = ''
 
 const currentUser = computed(() => {
   try {

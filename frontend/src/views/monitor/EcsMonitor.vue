@@ -28,9 +28,10 @@ import GrafanaEmbed from '@/components/GrafanaEmbed.vue'
 .dashboard-container {
   flex: 1;
   min-height: 0;
-  background: rgba(30, 41, 59, 0.6);
-  border: 1px solid rgba(148, 163, 184, 0.1);
+  background: #ffffff;
+  border: 1px solid #e4e7ed;
   border-radius: 16px;
   overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
 }
 </style>

@@ -159,11 +159,10 @@ class ECSService:
                     'data': {}
                 }
         except Exception as e:
-            return {
-                'code': 500,
-                'message': f'获取ECS实例详情失败: {str(e)}',
-                'data': {}
-            }
+            err_msg = str(e)
+            if 'InvalidInstanceId' in err_msg:
+                return {'code': 404, 'message': 'ECS实例不存在', 'data': {}}
+            return {'code': 500, 'message': f'获取ECS实例详情失败: {err_msg}', 'data': {}}
     
     @staticmethod
     def start_instance(instance_id: str, region_id: Optional[str] = None) -> Dict:

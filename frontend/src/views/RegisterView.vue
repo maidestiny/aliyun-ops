@@ -419,7 +419,7 @@ const goToLogin = () => {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+  background: linear-gradient(135deg, #f5f7fa 0%, #e4e7ed 50%, #f5f7fa 100%);
   padding: 20px;
   position: relative;
   overflow: hidden;
@@ -439,7 +439,7 @@ const goToLogin = () => {
 .floating-shape {
   position: absolute;
   border-radius: 50%;
-  background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(59, 130, 246, 0.05) 100%);
+  background: linear-gradient(135deg, rgba(64, 158, 255, 0.08) 0%, rgba(64, 158, 255, 0.03) 100%);
   animation: float 20s infinite ease-in-out;
 }
 
@@ -496,11 +496,11 @@ const goToLogin = () => {
   width: 100%;
   max-width: 1000px;
   min-height: 650px;
-  background: rgba(30, 41, 59, 0.6);
+  background: #ffffff;
   border-radius: 24px;
   overflow: hidden;
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-  border: 1px solid rgba(148, 163, 184, 0.1);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+  border: 1px solid #e4e7ed;
   backdrop-filter: blur(20px);
   position: relative;
   z-index: 1;
@@ -509,7 +509,7 @@ const goToLogin = () => {
 /* 左侧装饰 */
 .register-decoration {
   flex: 1;
-  background: linear-gradient(135deg, rgba(59, 130, 246, 0.2) 0%, rgba(59, 130, 246, 0.05) 100%);
+  background: linear-gradient(135deg, rgba(64, 158, 255, 0.15) 0%, rgba(64, 158, 255, 0.03) 100%);
   padding: 60px 40px;
   display: flex;
   align-items: center;
@@ -557,13 +557,13 @@ const goToLogin = () => {
 .brand-title {
   font-size: 28px;
   font-weight: 700;
-  color: #f1f5f9;
+  color: #303133;
   margin-bottom: 12px;
 }
 
 .brand-desc {
   font-size: 14px;
-  color: #94a3b8;
+  color: #909399;
   margin-bottom: 50px;
 }
 
@@ -586,52 +586,52 @@ const goToLogin = () => {
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: rgba(15, 23, 42, 0.6);
-  border: 2px solid rgba(148, 163, 184, 0.3);
+  background: #f5f7fa;
+  border: 2px solid #dcdfe6;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 16px;
   font-weight: 600;
-  color: #64748b;
+  color: #c0c4cc;
   transition: all 0.3s ease;
 }
 
 .step.active .step-number {
-  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
-  border-color: #3b82f6;
+  background: linear-gradient(135deg, #409eff 0%, #337ecc 100%);
+  border-color: #409eff;
   color: white;
-  box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+  box-shadow: 0 4px 15px rgba(64, 158, 255, 0.4);
 }
 
 .step.completed .step-number {
-  background: #10b981;
-  border-color: #10b981;
+  background: #67c23a;
+  border-color: #67c23a;
   color: white;
 }
 
 .step-text {
   font-size: 12px;
-  color: #64748b;
+  color: #c0c4cc;
   transition: color 0.3s ease;
 }
 
 .step.active .step-text {
-  color: #3b82f6;
+  color: #409eff;
   font-weight: 500;
 }
 
 .step-line {
   width: 40px;
   height: 2px;
-  background: rgba(148, 163, 184, 0.2);
+  background: #dcdfe6;
   margin: 0 8px;
   margin-bottom: 28px;
   transition: background 0.3s ease;
 }
 
 .step-line.active {
-  background: #3b82f6;
+  background: #409eff;
 }
 
 /* 右侧表单 */
@@ -651,13 +651,13 @@ const goToLogin = () => {
 .form-header h3 {
   font-size: 28px;
   font-weight: 700;
-  color: #f1f5f9;
+  color: #303133;
   margin-bottom: 8px;
 }
 
 .form-header p {
   font-size: 14px;
-  color: #94a3b8;
+  color: #909399;
 }
 
 /* 表单步骤 */
@@ -674,12 +674,12 @@ const goToLogin = () => {
   display: block;
   font-size: 14px;
   font-weight: 500;
-  color: #e2e8f0;
+  color: #606266;
   margin-bottom: 8px;
 }
 
 .required {
-  color: #ef4444;
+  color: #f56c6c;
 }
 
 .input-wrapper {
@@ -693,7 +693,7 @@ const goToLogin = () => {
   left: 16px;
   width: 20px;
   height: 20px;
-  color: #64748b;
+  color: #c0c4cc;
   pointer-events: none;
   z-index: 1;
 }
@@ -701,24 +701,24 @@ const goToLogin = () => {
 .form-input {
   width: 100%;
   height: 50px;
-  background: rgba(15, 23, 42, 0.6);
-  border: 1px solid rgba(148, 163, 184, 0.2);
+  background: #f5f7fa;
+  border: 1px solid #dcdfe6;
   border-radius: 12px;
   padding: 0 16px 0 48px;
-  color: #e2e8f0;
+  color: #303133;
   font-size: 14px;
   transition: all 0.3s ease;
 }
 
 .form-input::placeholder {
-  color: #64748b;
+  color: #c0c4cc;
 }
 
 .form-input:focus {
   outline: none;
-  border-color: #3b82f6;
-  background: rgba(15, 23, 42, 0.8);
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+  border-color: #409eff;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(64, 158, 255, 0.1);
 }
 
 .password-toggle {
@@ -729,7 +729,7 @@ const goToLogin = () => {
   background: none;
   border: none;
   cursor: pointer;
-  color: #64748b;
+  color: #c0c4cc;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -737,7 +737,7 @@ const goToLogin = () => {
 }
 
 .password-toggle:hover {
-  color: #3b82f6;
+  color: #409eff;
 }
 
 .password-toggle svg {
@@ -756,7 +756,7 @@ const goToLogin = () => {
 .strength-bar {
   flex: 1;
   height: 4px;
-  background: rgba(148, 163, 184, 0.2);
+  background: #e4e7ed;
   border-radius: 2px;
   overflow: hidden;
 }
@@ -768,15 +768,15 @@ const goToLogin = () => {
 }
 
 .strength-fill.weak {
-  background: #ef4444;
+  background: #f56c6c;
 }
 
 .strength-fill.medium {
-  background: #f59e0b;
+  background: #e6a23c;
 }
 
 .strength-fill.strong {
-  background: #10b981;
+  background: #67c23a;
 }
 
 .strength-text {
@@ -785,15 +785,15 @@ const goToLogin = () => {
 }
 
 .strength-text.weak {
-  color: #ef4444;
+  color: #f56c6c;
 }
 
 .strength-text.medium {
-  color: #f59e0b;
+  color: #e6a23c;
 }
 
 .strength-text.strong {
-  color: #10b981;
+  color: #67c23a;
 }
 
 /* 成功内容 */
@@ -809,7 +809,7 @@ const goToLogin = () => {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(16, 185, 129, 0.1);
+  background: rgba(103, 194, 58, 0.1);
   border-radius: 50%;
   animation: pulse 2s infinite;
 }
@@ -817,27 +817,27 @@ const goToLogin = () => {
 .success-icon svg {
   width: 48px;
   height: 48px;
-  color: #10b981;
+  color: #67c23a;
 }
 
 @keyframes pulse {
   0%, 100% {
-    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4);
+    box-shadow: 0 0 0 0 rgba(103, 194, 58, 0.4);
   }
   50% {
-    box-shadow: 0 0 0 20px rgba(16, 185, 129, 0);
+    box-shadow: 0 0 0 20px rgba(103, 194, 58, 0);
   }
 }
 
 .success-content h4 {
   font-size: 20px;
   font-weight: 600;
-  color: #f1f5f9;
+  color: #303133;
   margin-bottom: 24px;
 }
 
 .confirm-info {
-  background: rgba(15, 23, 42, 0.4);
+  background: #f5f7fa;
   border-radius: 12px;
   padding: 20px;
   margin-bottom: 20px;
@@ -847,7 +847,7 @@ const goToLogin = () => {
 .info-item {
   display: flex;
   padding: 8px 0;
-  border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+  border-bottom: 1px solid #e4e7ed;
 }
 
 .info-item:last-child {
@@ -855,20 +855,20 @@ const goToLogin = () => {
 }
 
 .info-label {
-  color: #94a3b8;
+  color: #909399;
   font-size: 14px;
   width: 80px;
 }
 
 .info-value {
-  color: #e2e8f0;
+  color: #606266;
   font-size: 14px;
   font-weight: 500;
 }
 
 .success-text {
   font-size: 14px;
-  color: #94a3b8;
+  color: #909399;
 }
 
 /* 按钮组 */
@@ -895,14 +895,14 @@ const goToLogin = () => {
 }
 
 .back-button {
-  background: rgba(15, 23, 42, 0.6);
-  border: 1px solid rgba(148, 163, 184, 0.2);
-  color: #e2e8f0;
+  background: #f5f7fa;
+  border: 1px solid #dcdfe6;
+  color: #606266;
 }
 
 .back-button:hover {
-  background: rgba(148, 163, 184, 0.1);
-  border-color: rgba(148, 163, 184, 0.3);
+  background: #e4e7ed;
+  border-color: #c0c4cc;
 }
 
 .back-button svg {
@@ -911,14 +911,14 @@ const goToLogin = () => {
 }
 
 .next-button {
-  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  background: linear-gradient(135deg, #409eff 0%, #337ecc 100%);
   border: none;
   color: white;
 }
 
 .next-button:hover {
   transform: translateY(-2px);
-  box-shadow: 0 10px 30px rgba(59, 130, 246, 0.4);
+  box-shadow: 0 10px 30px rgba(64, 158, 255, 0.4);
 }
 
 .next-button svg {
@@ -927,14 +927,14 @@ const goToLogin = () => {
 }
 
 .submit-button {
-  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  background: linear-gradient(135deg, #67c23a 0%, #389e0d 100%);
   border: none;
   color: white;
 }
 
 .submit-button:hover {
   transform: translateY(-2px);
-  box-shadow: 0 10px 30px rgba(16, 185, 129, 0.4);
+  box-shadow: 0 10px 30px rgba(103, 194, 58, 0.4);
 }
 
 .submit-button.loading {
@@ -972,24 +972,24 @@ const goToLogin = () => {
   gap: 8px;
   margin-top: 24px;
   padding-top: 20px;
-  border-top: 1px solid rgba(148, 163, 184, 0.1);
+  border-top: 1px solid #e4e7ed;
 }
 
 .form-footer p {
   font-size: 14px;
-  color: #94a3b8;
+  color: #909399;
 }
 
 .login-link {
   font-size: 14px;
-  color: #3b82f6;
+  color: #409eff;
   font-weight: 500;
   cursor: pointer;
   transition: color 0.2s ease;
 }
 
 .login-link:hover {
-  color: #60a5fa;
+  color: #66b1ff;
 }
 
 /* 过渡动画 */
@@ -1017,7 +1017,7 @@ const goToLogin = () => {
 }
 
 :deep(.el-form-item__error) {
-  color: #f87171;
+  color: #f56c6c;
   font-size: 12px;
   padding-top: 4px;
 }

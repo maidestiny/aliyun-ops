@@ -10,8 +10,14 @@ const router = createRouter({
         const token = localStorage.getItem('token')
         const role = localStorage.getItem('userRole')
         if (!token) return '/login'
-        return role === 'admin' ? '/ecs' : '/monitor'
+        return role === 'admin' ? '/dashboard' : '/dashboard'
       }
+    },
+    {
+      path: '/dashboard',
+      name: 'dashboard',
+      component: () => import('../views/DashboardView.vue'),
+      meta: { requiresAuth: true, roles: ['admin', 'user'] }
     },
     {
       path: '/login',

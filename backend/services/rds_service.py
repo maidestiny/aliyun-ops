@@ -168,14 +168,17 @@ class RDSService:
                 logger.error("响应 body 为空或不存在")
             
             logger.info(f"实例详情结果: {instance_detail}")
-            return instance_detail
+            return {
+                'code': 200,
+                'message': '获取成功',
+                'data': instance_detail
+            }
         except Exception as e:
             logger.error(f"获取 RDS 实例详情失败: {str(e)}", exc_info=True)
-            return {
-                'DBInstanceDiskUsed': 0,
-                'DBInstanceStorage': 0,
-                'StorageUsage': 0
-            }
+            err_msg = str(e)
+            if 'InvalidDBInstanceId' in err_msg or 'NotFound' in err_msg:
+                return {'code': 404, 'message': 'RDS实例不存在', 'data': {}}
+            return {'code': 500, 'message': f'获取RDS实例详情失败: {err_msg}', 'data': {}}
 
     @staticmethod
     def list_instances(page_size: int = 10, page_number: int = 1, region_id: Optional[str] = None) -> Dict:
@@ -385,9 +388,12 @@ class RDSService:
                     'data': {}
                 }
         except Exception as e:
+            err_msg = str(e)
+            if 'InvalidDBInstanceId' in err_msg or 'NotFound' in err_msg:
+                return {'code': 404, 'message': 'RDS实例不存在', 'data': {}}
             return {
                 'code': 500,
-                'message': f'获取RDS实例详情失败: {str(e)}',
+                'message': f'获取RDS实例详情失败: {err_msg}',
                 'data': {}
             }
     

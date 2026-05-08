@@ -67,7 +67,7 @@ const currentDashboard = computed(() => {
   display: flex;
   gap: 12px;
   padding: 0 0 16px 0;
-  border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+  border-bottom: 1px solid #e4e7ed;
 }
 
 .tab-btn {
@@ -75,10 +75,10 @@ const currentDashboard = computed(() => {
   align-items: center;
   gap: 8px;
   padding: 12px 24px;
-  background: rgba(30, 41, 59, 0.6);
-  border: 1px solid rgba(148, 163, 184, 0.2);
+  background: #f5f7fa;
+  border: 1px solid #dcdfe6;
   border-radius: 12px;
-  color: #94a3b8;
+  color: #909399;
   font-size: 14px;
   font-weight: 500;
   cursor: pointer;
@@ -91,23 +91,24 @@ const currentDashboard = computed(() => {
 }
 
 .tab-btn:hover {
-  background: rgba(59, 130, 246, 0.1);
-  border-color: rgba(59, 130, 246, 0.3);
-  color: #3b82f6;
+  background: rgba(64, 158, 255, 0.1);
+  border-color: rgba(64, 158, 255, 0.3);
+  color: #409eff;
 }
 
 .tab-btn.active {
-  background: linear-gradient(135deg, rgba(59, 130, 246, 0.2) 0%, rgba(59, 130, 246, 0.1) 100%);
-  border-color: #3b82f6;
-  color: #3b82f6;
+  background: linear-gradient(135deg, rgba(64, 158, 255, 0.2) 0%, rgba(64, 158, 255, 0.1) 100%);
+  border-color: #409eff;
+  color: #409eff;
 }
 
 .dashboard-container {
   flex: 1;
   min-height: 0;
-  background: rgba(30, 41, 59, 0.6);
-  border: 1px solid rgba(148, 163, 184, 0.1);
+  background: #ffffff;
+  border: 1px solid #e4e7ed;
   border-radius: 16px;
   overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
 }
 </style>

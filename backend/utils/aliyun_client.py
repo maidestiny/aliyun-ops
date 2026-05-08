@@ -5,6 +5,7 @@ from alibabacloud_tea_openapi import models as open_api_models
 from alibabacloud_ecs20140526.client import Client as EcsClient
 from alibabacloud_rds20140815.client import Client as RdsClient
 from alibabacloud_cms20190101.client import Client as CmsClient
+from alibabacloud_cms20190101 import models as cms_models
 from alibabacloud_sts20150401.client import Client as StsClient
 import oss2
 import logging
@@ -96,14 +97,24 @@ class AliyunClient:
         self.rds_clients[actual_region_id] = RdsClient(request_config)
         return self.rds_clients[actual_region_id]
     
-    def get_cms_client(self):
+    def get_cms_client(self, region_id=None):
         """获取云监控客户端
+        
+        Args:
+            region_id: 区域ID
         
         Returns:
             CmsClient: 云监控服务客户端
         """
+        actual_region_id = region_id or self.region_id
+        
         if not self.cms_client:
-            self.cms_client = CmsClient(self.config)
+            cms_config = open_api_models.Config(
+                access_key_id=self.access_key_id,
+                access_key_secret=self.access_key_secret,
+                endpoint=f'metrics.{actual_region_id}.aliyuncs.com'
+            )
+            self.cms_client = CmsClient(cms_config)
         return self.cms_client
     
     def get_sts_client(self):

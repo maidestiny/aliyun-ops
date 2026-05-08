@@ -19,7 +19,9 @@ Base.metadata.create_all(bind=engine)
 app = FastAPI(
     title="ZXT运维平台API",
     description="用于管理阿里云资源的后端API服务",
-    version="1.0.0"
+    version="1.0.0",
+    docs_url=None,
+    redoc_url=None
 )
 
 logger.info("ZXT运维平台API服务启动中...")

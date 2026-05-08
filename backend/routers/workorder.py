@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 from typing import Optional
-from pydantic import BaseModel
+from pydantic import BaseModel, field_validator
 
 from models.database import get_db
 from routers.auth import get_current_user
@@ -18,6 +18,22 @@ class CreateOrderRequest(BaseModel):
     priority: str = "medium"
     resource_type: Optional[str] = None
     resource_id: Optional[str] = None
+
+    @field_validator('title')
+    @classmethod
+    def title_not_empty(cls, v):
+        if not v or not v.strip():
+            raise ValueError('标题不能为空')
+        if len(v) > 200:
+            raise ValueError('标题不能超过200个字符')
+        return v
+
+    @field_validator('description')
+    @classmethod
+    def description_not_empty(cls, v):
+        if not v or not v.strip():
+            raise ValueError('描述不能为空')
+        return v
 
 
 class UpdateOrderRequest(BaseModel):
@@ -43,6 +59,10 @@ def get_order_list(page: int = 1, page_size: int = 20, status: Optional[str] = N
                    tab: Optional[str] = None, keyword: Optional[str] = None,
                    db: Session = Depends(get_db),
                    user: User = Depends(get_current_user)):
+    if page_size > 100:
+        page_size = 100
+    if page_size < 1:
+        page_size = 1
     return WorkOrderService.get_list(db, user, page, page_size, status, category, priority, tab, keyword)
 
 

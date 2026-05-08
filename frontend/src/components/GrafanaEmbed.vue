@@ -125,7 +125,7 @@ onMounted(() => {
   width: 100%;
   height: 100%;
   position: relative;
-  background: rgba(15, 23, 42, 0.6);
+  background: #f5f7fa;
   border-radius: 16px;
   overflow: hidden;
 }
@@ -141,7 +141,7 @@ onMounted(() => {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  color: #94a3b8;
+  color: #909399;
   gap: 16px;
 }
 
@@ -174,7 +174,7 @@ onMounted(() => {
 
 .retry-btn {
   padding: 10px 20px;
-  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  background: linear-gradient(135deg, #409eff 0%, #337ecc 100%);
   border: none;
   border-radius: 10px;
   color: white;
@@ -186,7 +186,7 @@ onMounted(() => {
 
 .retry-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+  box-shadow: 0 6px 20px rgba(64, 158, 255, 0.4);
 }
 
 iframe {
