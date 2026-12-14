@@ -5,6 +5,8 @@ __pycache__/
 dist/
 venv/
 .env
+.env.*
+!.env.example
 *.egg
 
 # Node
@@ -27,3 +29,6 @@ iteration-reports/
 # Build artifacts
 *.zip
 *.tar.gz
+
+# Logs
+*.log

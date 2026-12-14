@@ -20,7 +20,7 @@ def test_login():
     # 登录请求
     login_data = {
         "username": "admin",  # 假设用户名是admin
-        "password": "<REDACTED>",  # 假设密码是<REDACTED>
+        "password": "your_password",  # 替换为实际密码
         "captcha_id": captcha_id,
         "captcha_code": "1234"  # 假设验证码是1234
     }

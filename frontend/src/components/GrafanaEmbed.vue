@@ -53,10 +53,6 @@ const props = defineProps({
   refresh: {
     type: String,
     default: '30s'
-  },
-  authToken: {
-    type: String,
-    default: '<REDACTED>'
   }
 })
 
@@ -66,7 +62,7 @@ const iframe = ref(null)
 const loading = ref(true)
 const error = ref(null)
 
-const grafanaBaseUrl = 'http://<INTERNAL_HOST>:3000'
+const grafanaBaseUrl = import.meta.env.VITE_GRAFANA_BASE_URL || ''
 
 // 注意：iframe 无法设置 HTTP headers，因此无法使用 Bearer token 认证
 // 需要在 Grafana 服务器上启用匿名访问

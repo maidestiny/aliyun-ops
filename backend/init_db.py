@@ -38,6 +38,12 @@ def init_users():
     """初始化用户数据"""
     print("开始初始化用户数据...")
     
+    admin_password = os.getenv("INIT_ADMIN_PASSWORD")
+    user_password = os.getenv("INIT_USER_PASSWORD")
+    if not admin_password or not user_password:
+        print("请先在 .env 中设置 INIT_ADMIN_PASSWORD 和 INIT_USER_PASSWORD")
+        return False
+    
     db = SessionLocal()
     try:
         admin_user = db.query(User).filter(User.username == "admin").first()
@@ -46,7 +52,7 @@ def init_users():
         else:
             admin_user = User(
                 username="admin",
-                password_hash=get_password_hash("<REDACTED>"),
+                password_hash=get_password_hash(admin_password),
                 nickname="系统管理员",
                 email="admin@example.com",
                 phone="13800000001",
@@ -54,7 +60,7 @@ def init_users():
                 status=1
             )
             db.add(admin_user)
-            print("管理员用户创建成功: admin / <REDACTED>")
+            print("管理员用户创建成功: admin")
         
         normal_user = db.query(User).filter(User.username == "user").first()
         if normal_user:
@@ -62,7 +68,7 @@ def init_users():
         else:
             normal_user = User(
                 username="user",
-                password_hash=get_password_hash("<REDACTED>"),
+                password_hash=get_password_hash(user_password),
                 nickname="普通用户",
                 email="user@example.com",
                 phone="13800000002",
@@ -70,7 +76,7 @@ def init_users():
                 status=1
             )
             db.add(normal_user)
-            print("普通用户创建成功: user / <REDACTED>")
+            print("普通用户创建成功: user")
         
         db.commit()
         print("用户数据初始化完成")
@@ -78,8 +84,10 @@ def init_users():
     except Exception as e:
         db.rollback()
         print(f"用户数据初始化失败: {e}")
+        return False
     finally:
         db.close()
+    return True
 
 
 def show_users():
@@ -114,9 +122,10 @@ def main():
     show_users()
     
     print("\n初始化完成!")
-    print("\n默认账号信息:")
-    print("  管理员: admin / <REDACTED> (拥有所有权限)")
-    print("  普通用户: user / <REDACTED> (仅监控查看权限)")
+    print("\n初始账号信息:")
+    print("  管理员: admin (拥有所有权限)")
+    print("  普通用户: user (仅监控查看权限)")
+    print("  密码为 .env 中 INIT_ADMIN_PASSWORD / INIT_USER_PASSWORD 的值")
 
 
 if __name__ == "__main__":

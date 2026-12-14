@@ -1,5 +1,6 @@
 import traceback
 import logging
+import os
 
 # 配置日志
 logging.basicConfig(
@@ -38,7 +39,7 @@ try:
     # 添加CORS中间件
     app.add_middleware(
         CORSMiddleware,
-        allow_origins=["*"],
+        allow_origins=os.getenv("CORS_ORIGINS", "http://localhost:5173").split(","),
         allow_credentials=True,
         allow_methods=["*"],
         allow_headers=["*"],

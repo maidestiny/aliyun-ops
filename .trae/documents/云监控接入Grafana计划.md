@@ -4,9 +4,8 @@
 将云监控页面接入Grafana的dashboards，并在云监控下添加二级菜单，包括ACK（包含2个dashboards）、ECS、RDS等。
 
 ## Grafana配置信息
-- 地址：http://<INTERNAL_HOST>:3000/
-- 账号：admin
-- 密码：admin
+- 地址：见 .env 中的 GRAFANA_BASE_URL
+- 账号/密码：见运维凭据管理，不在仓库中记录
 - 当前有2个K8s的dashboards
 
 ## 实施步骤
@@ -152,7 +151,7 @@ allow_embedding = true
 
 Dashboard URL格式：
 ```
-http://<INTERNAL_HOST>:3000/d/dashboard-id?orgId=1&theme=dark&kiosk
+{GRAFANA_BASE_URL}/d/dashboard-id?orgId=1&theme=dark&kiosk
 ```
 
 参数说明：
